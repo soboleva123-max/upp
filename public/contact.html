@@ -37,7 +37,7 @@
       overflow-x: hidden;
     }
 
-    /* ---------- Шапка ---------- */
+    
     .header {
       display: flex;
       align-items: baseline;
@@ -101,7 +101,7 @@
       margin: 0 auto;
     }
 
-    /* Карта + адрес */
+    
     .place {
       display: flex;
       align-items: stretch;
@@ -154,7 +154,7 @@
       border-radius: 6px;
     }
 
-    /* Контакты */
+    
     .contacts {
       position: relative;
       max-width: 640px;
@@ -207,7 +207,7 @@
       transform: translateX(3px);
     }
 
-    /* Круассаны */
+    
     .croissant {
       position: absolute;
       width: 150px;
@@ -229,7 +229,7 @@
       animation: float 7s ease-in-out infinite reverse;
     }
 
-    /* Подвал */
+    
     .footer {
       display: flex;
       justify-content: space-between;
@@ -248,7 +248,7 @@
     .footer__value { color: #fff; text-decoration: none; }
     .footer__value:hover { text-decoration: underline; }
 
-    /* Toast */
+    
     .toast {
       position: fixed;
       bottom: 24px;
@@ -266,7 +266,7 @@
     }
     .toast--visible { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Анимации */
+    
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -276,7 +276,7 @@
       50%      { translate: 0 -8px; }
     }
 
-    /* Адаптив */
+    
     @media (max-width: 900px) {
       .header, .main { padding-left: 24px; padding-right: 24px; }
       .header {
@@ -332,7 +332,7 @@
 
     <section class="place">
       <div class="place__map">
-        <!-- Яндекс.Карты: Оренбург, ул. Мира 15 -->
+       
         <iframe
           src="https://yandex.ru/map-widget/v1/?text=Оренбург%2C%20улица%20Мира%2C%2015&z=16"
           title="Карта: Оренбург, ул. Мира 15"
@@ -394,7 +394,7 @@
         contacts.classList.add('is-visible');
       }
 
-      /* Копирование e-mail по клику с подсказкой (без конфликта с mailto) */
+      
       document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
         link.addEventListener('click', function () {
           var email = link.textContent.trim();
