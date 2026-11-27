@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Noir & Crème</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Iosevka+Charon+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --script: 'Snell Roundhand', 'Snell Roundhand Script', 'Great Vibes', 'Brush Script MT', cursive;
+            --mono: 'Iosevka Charon Mono', monospace;
+            --blue: #4a5b9c;
+            --blue-light: #8da3d6;
+            --blue-dark: #2b3a75;
+            --cream: #fdfdf0;
+            --ink: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--mono);
+            color: #333;
+            background: 
+                radial-gradient(circle at 10% 0%, #f3f5ff 0%, transparent 45%),
+                radial-gradient(circle at 90% 100%, #fff9e6 0%, transparent 50%),
+                #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            align-items: baseline;
+            gap: 30px;
+            padding: 24px 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: var(--script);
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 26px;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        nav a:hover { opacity: 0.65; }
+
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .blueberry-decor {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            width: 380px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .blueberry-decor img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply; 
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 2;
+            background: var(--cream);
+            width: 100%;
+            max-width: 460px;
+            padding: 50px 50px 45px;
+            border: 3px solid var(--blue-light);
+            outline: 2px solid var(--blue-light);
+            outline-offset: 5px;
+            box-shadow: 0 10px 30px rgba(74, 91, 156, 0.12);
+            border-radius: 4px;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1.5px dashed var(--blue-light);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .auth-card h2 {
+            font-family: var(--script);
+            color: var(--blue-dark);
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 35px;
+            font-weight: normal;
+            position: relative;
+            z-index: 3;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--script);
+            font-size: 24px;
+            color: var(--blue);
+            margin-bottom: 5px;
+            padding-left: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            font-family: var(--mono);
+            font-size: 16px;
+            color: var(--ink);
+            background: #ffffff;
+            border: 2px solid var(--blue-light);
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(74, 91, 156, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-family: var(--script);
+            font-size: 30px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 10px;
+            transition: background 0.3s, transform 0.1s;
+            position: relative;
+            z-index: 3;
+        }
+
+        .submit-btn:hover { background: var(--blue-dark); }
+        .submit-btn:active { transform: scale(0.98); }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .auth-switch a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        .auth-switch a:hover { color: var(--blue-dark); }
+
+        footer {
+            background: #3b3b6e;
+            color: #fff;
+            padding: 28px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 16px;
+        }
+
+        footer strong {
+            font-family: var(--script);
+            color: #a8c4e0;
+            font-size: 26px;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .blueberry-decor { width: 250px; left: -20px; opacity: 0.5; }
+            nav { justify-content: center; padding: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            nav a { font-size: 22px; gap: 15px; }
+            .auth-card { padding: 40px 25px 30px; }
+            .auth-card h2 { font-size: 38px; margin-bottom: 25px; }
+            .blueberry-decor { display: none; }
+            footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="glavnaja.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="meny.html">Меню</a>
+        <a href="cart.html">Корзина</a>
+    </nav>
+
+    <div class="auth-wrapper">
+        <div class="blueberry-decor">
+            <img src="images/Снимок экрана 2026-11-21 144523.png" alt="Голубика">
+        </div>
+
+        <div class="auth-card">
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" placeholder="Иван" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Почта</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn">Создать аккаунт</button>
+            </form>
+            <div class="auth-switch">
+                Уже есть аккаунт? <a href="login.html">Войти</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
+        <div><strong>Почта:</strong> baguette@mail.ru</div>
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        // Блокируем кнопку на время запроса
+        const submitBtn = document.querySelector('.submit-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Отправка...';
+        submitBtn.disabled = true;
+
+        fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+
+            if (data.success) {
+                alert('Регистрация успешна!');
+                window.location.href = 'login.html';
+            } else {
+                alert('Ошибка: ' + data.message);
+            }
+        })
+        .catch(err => {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            console.error(err);
+            alert('Ошибка соединения с сервером. Проверьте, запущен ли Node.js.');
+        });
+    });
+</script>
+
+</body>
+</html>

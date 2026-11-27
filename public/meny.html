@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню — Французская кофейня</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Iosevka+Charon+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --script: 'Snell Roundhand', 'Snell Roundhand Script', 'Great Vibes', 'Brush Script MT', cursive;
+            --mono: 'Iosevka Charon Mono', monospace;
+            --blue: #5b6abf;
+            --blue-dark: #2b3a75;
+            --cream: #fdfdf0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--mono);
+            color: #333;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ========== НАВИГАЦИЯ ========== */
+        nav {
+            display: flex;
+            align-items: baseline;
+            gap: 30px;
+            padding: 24px 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: var(--script);
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 26px;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        nav a:hover { opacity: 0.65; }
+
+        /* ========== СЕКЦИИ МЕНЮ ========== */
+        .menu-section {
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+
+        .menu-section h2 {
+            font-family: var(--script);
+            color: var(--blue);
+            font-size: 44px;
+            font-weight: normal;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== СЕТКА ТОВАРОВ ========== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-photo {
+            border: 5px solid #a8c4e0;
+            padding: 6px;
+            background: #fff;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .product-photo:hover { transform: translateY(-5px); }
+        
+        .product-photo img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-name {
+            font-family: var(--script);
+            font-size: 26px;
+            color: #222;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-family: var(--mono);
+            font-size: 16px;
+            color: var(--blue-dark);
+            margin-bottom: 12px;
+        }
+
+        .add-to-cart-btn {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-family: var(--script);
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s, transform 0.1s;
+            align-self: center;
+        }
+
+        .add-to-cart-btn:hover { background: #4a58a8; }
+        .add-to-cart-btn:active { transform: scale(0.97); }
+
+        .beans-decor {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 260px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .beans-decor img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .pattern-divider {
+            width: 100%;
+            height: 90px;
+            overflow: hidden;
+            margin: 40px 0;
+        }
+
+        .pattern-divider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ========== ФУТЕР ========== */
+        footer {
+            background: #3b3b6e;
+            color: #fff;
+            padding: 28px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        footer strong {
+            font-family: var(--script);
+            color: #a8c4e0;
+            font-size: 26px;
+            margin-right: 8px;
+        }
+
+        footer div {
+            font-family: var(--mono);
+        }
+
+        /* ========== АДАПТИВ ========== */
+        @media (max-width: 900px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+            .beans-decor { width: 150px; }
+        }
+
+        @media (max-width: 600px) {
+            nav { justify-content: center; gap: 15px; padding: 20px; }
+            nav a { font-size: 22px; }
+
+            .menu-section h2 { font-size: 34px; }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 340px;
+            }
+
+            .product-photo img { height: 240px; }
+            .beans-decor { display: none; }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Навигация -->
+    <nav>
+        <a href="glavnaja.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="contact.html">Контакты</a>
+        <a href="meny.html">Меню</a>
+        <a href="cart.html">Корзина</a>
+    </nav>
+
+    <!-- ===== КОФЕ ===== -->
+    <section class="menu-section">
+        <div class="beans-decor">
+            <img src="images/ae307e9d64125ede41e49a5b4a2e9828.jpg" alt="Кофейные зёрна">
+        </div>
+        <h2>Кофе</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-photo"><img src="images/capuchino.jpg" alt="Капучино"></div>
+                <p class="product-name">Капучино</p>
+                <p class="product-price">300 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Капучино', 300, 'images/capuchino.jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/2d6bca7f0916742e8f16a2ff6266c150.jpg" alt="Голубая гора"></div>
+                <p class="product-name">Голубая гора</p>
+                <p class="product-price">400 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Голубая гора', 400, 'images/2d6bca7f0916742e8f16a2ff6266c150.jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/258dbdbd58d03c06144eada7333843bf.jpg" alt="Эспрессо"></div>
+                <p class="product-name">Эспрессо</p>
+                <p class="product-price">400 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Эспрессо', 400, 'images/258dbdbd58d03c06144eada7333843bf.jpg')">Добавить</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="pattern-divider"><img src="images/floral-pattern.jpg" alt="Узор"></div>
+
+    <!-- ===== ВЫПЕЧКА ===== -->
+    <section class="menu-section">
+        <h2>Выпечка</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-photo"><img src="images/99d2aad5aca131d5e3de88f4e3ab6626.jpg" alt="Панкейки"></div>
+                <p class="product-name">Панкейки со сливочным кремом</p>
+                <p class="product-price">200 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Панкейки со сливочным кремом', 200, 'images/99d2aad5aca131d5e3de88f4e3ab6626.jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/7eaa4e4dfb463283d96bfb0ba6a60ff1.jpg" alt="Круассан"></div>
+                <p class="product-name">Круассан</p>
+                <p class="product-price">100 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Круассан', 100, 'images/7eaa4e4dfb463283d96bfb0ba6a60ff1.jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/6019bf4f046c7bd8027eff74fcf4498a.jpg" alt="Десерт с голубикой"></div>
+                <p class="product-name">Корпусный десерт с голубикой</p>
+                <p class="product-price">300 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Корпусный десерт с голубикой', 300, 'images/6019bf4f046c7bd8027eff74fcf4498a.jpg')">Добавить</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="pattern-divider"><img src="images/floral-pattern.jpg" alt="Узор"></div>
+
+    <!-- ===== СЕЗОННЫЕ ===== -->
+    <section class="menu-section">
+        <h2>Сезонные предложения</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-photo"><img src="images/67f5bc7f38ab622c3efe674134376d93 (1).jpg" alt="Кофе с малиной"></div>
+                <p class="product-name">Кофе с малиной</p>
+                <p class="product-price">300 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Кофе с малиной', 300, 'images/67f5bc7f38ab622c3efe674134376d93 (1).jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/e1eb78078de67c597b905b2fe7ca550c.jpg" alt="Инжир"></div>
+                <p class="product-name">Инжир</p>
+                <p class="product-price">400 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Инжир', 400, 'images/e1eb78078de67c597b905b2fe7ca550c.jpg')">Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-photo"><img src="images/50829626d581038ce3dff746b1888815.jpg" alt="Чизкейк с ежевикой"></div>
+                <p class="product-name">Чизкейк с ежевикой</p>
+                <p class="product-price">800 ₽</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Чизкейк с ежевикой', 800, 'images/50829626d581038ce3dff746b1888815.jpg')">Добавить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
+        <div><strong>Почта:</strong> baguette@mail.ru</div>
+    </footer>
+
+</div>
+
+<script>
+    function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let existingItem = cart.find(item => item.name === name);
+
+        if (existingItem) {
+            existingItem.qty += 1;
+        } else {
+            cart.push({ id: Date.now(), name, price, qty: 1, image });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert('Товар «' + name + '» добавлен в корзину!');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Французская кофейня в центре Оренбурга</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Iosevka+Charon+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --script-font: 'Snell Roundhand', 'Snell Roundhand Script', 'Great Vibes', 'Brush Script MT', cursive;
+        }
+        body {
+            font-family: 'Iosevka Charon Mono', monospace;
+            color: #333;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            background: #fff;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 40px;
+            flex-wrap: wrap;
+        }
+        .logo-text {
+            font-family: var(--script-font);
+            font-size: 44px;
+            color: #000;
+            text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-family: var(--script-font);
+            color: #4a5b9c;
+            text-decoration: none;
+            font-size: 28px;
+            transition: opacity 0.3s;
+            line-height: 1;
+        }
+        .nav-links a:hover { opacity: 0.7; }
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .blueberry-composition {
+            position: absolute;
+            top: 0; left: 0;
+            width: 420px;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .blueberry-composition img {
+            position: absolute;
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+        .blueberry-composition .branch-top {
+            top: -30px;
+            left: -40px;
+            width: 420px;
+            transform: rotate(-3deg);
+        }
+        .hero-frame-container {
+            position: relative;
+            z-index: 2;
+            width: 560px;
+            max-width: 80%;
+            margin-left: 200px;
+            background: #fdfdf0;
+            padding: 50px 60px;
+            text-align: center;
+            border: 4px solid #8da3d6;
+            outline: 2px solid #8da3d6;
+            outline-offset: 6px;
+            box-shadow: 0 10px 30px rgba(74, 91, 156, 0.1);
+        }
+        .hero-frame-container::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed #a8c4e0;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        .hero-frame-inner { background: #fdfdf0; border-radius: 30px; padding: 30px 40px; }
+        .hero h1 {
+            font-family: var(--script-font);
+            color: #2b3a75;
+            font-size: 64px;
+            line-height: 1.25;
+            font-weight: normal;
+            margin: 0;
+        }
+        section { padding: 60px 20px; position: relative; }
+        h1, h2, h3 { font-family: var(--script-font); font-weight: normal; }
+        h2 { color: #5b6abf; font-size: 40px; margin-bottom: 25px; }
+        p, li { font-size: 19px; line-height: 1.6; color: #222; }
+        ul { list-style: none; }
+        ul li { margin-bottom: 12px; }
+
+        .pattern-bg {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0; object-fit: cover;
+        }
+        .content-wrapper {
+            position: relative; z-index: 2;
+            max-width: 900px; margin: 0 auto;
+        }
+        .mission-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px; border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .split-section {
+            display: flex; align-items: center; justify-content: center;
+            gap: 50px; flex-wrap: wrap; padding: 80px 20px;
+        }
+        .text-block { flex: 1; min-width: 300px; max-width: 500px; }
+        .image-frame {
+            width: 350px; height: 420px;
+            border: 8px solid #a8c4e0; padding: 8px;
+            background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .tastes-section {
+            text-align: left;
+            padding: 50px 30px 60px;
+            background: #fff;
+        }
+        .tastes-section h2 {
+            font-size: 40px;
+            margin: 0 0 30px 10px;
+        }
+        .tastes-grid {
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .taste-card {
+            position: relative;
+            width: 210px;
+            padding: 4px;
+            background: #fff;
+            border: 3px solid #5b6abf;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            transition: transform 0.3s;
+        }
+        .taste-card:hover { transform: translateY(-5px); }
+        .taste-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px;
+        }
+        .taste-card span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            text-align: center;
+            font-family: 'Iosevka Charon Mono', monospace;
+            font-weight: 700;
+            font-size: 16px;
+            color: #2b3a75;
+            line-height: 1.3;
+            text-shadow: 0 0 5px #fff, 0 0 3px #fff, 0 0 2px #fff;
+        }
+        .tastes-subtitle {
+            font-family: var(--script-font);
+            color: #5b6abf;
+            font-size: 34px;
+            font-weight: normal;
+            text-align: center;
+            margin-top: 35px;
+        }
+        .events {
+            position: relative;
+            padding: 50px 20px 60px;
+            background: #fff;
+        }
+        .events .pattern-bg { z-index: 0; }
+        .events__title {
+            position: relative;
+            z-index: 2;
+            font-family: var(--script-font);
+            color: #5b6abf;
+            font-size: 42px;
+            font-weight: normal;
+            text-align: left;
+            margin: 0 0 30px 30px;
+        }
+        .events-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(190, 192, 205, 0.62);
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 35px 40px;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+        .event-item { margin-bottom: 22px; }
+        .event-item:last-child { margin-bottom: 0; }
+        .event-item strong {
+            display: block;
+            font-family: var(--script-font);
+            color: #5b6abf;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 4px;
+        }
+        .event-item span { font-size: 16px; color: #333; }
+        .license-section {
+            position: relative;
+            padding: 50px 0 0;
+            background: #fff;
+        }
+        .license-band {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            overflow: visible;
+        }
+        .license-band .pattern-bg { z-index: 0; }
+        .license-text {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--script-font);
+            color: #2b3a75;
+            font-size: 46px;
+            font-weight: normal;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .license-cr {
+            position: absolute;
+            z-index: 3;
+            right: 4%;
+            bottom: -35px;
+            width: 230px;
+            transform: rotate(-12deg);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+        }
+        .contacts-section { padding: 80px 20px; display: flex; justify-content: center; background: #fff; }
+        .contact-card {
+            background: #d4a574; color: #fff; padding: 50px;
+            width: 100%; max-width: 500px; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .contact-card h3 {
+            font-size: 40px; margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px;
+        }
+        .contact-info { font-size: 18px; line-height: 1.8; margin-bottom: 30px; }
+        .social-icons { display: flex; gap: 20px; justify-content: flex-start; }
+        .social-icons img {
+            width: 35px; height: 35px; filter: brightness(0) invert(1);
+            transition: transform 0.2s;
+        }
+        .social-icons img:hover { transform: scale(1.1); }
+        footer {
+            background: #3b3b6e; color: #fff; padding: 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 20px; font-size: 16px;
+        }
+        footer div strong { color: #a8c4e0; display: block; margin-bottom: 5px; font-size: 18px; }
+        @media (max-width: 1024px) {
+            .hero { height: 560px; }
+            .blueberry-composition { width: 340px; }
+            .blueberry-composition .branch-top { width: 340px; top: -20px; left: -30px; }
+            .hero-frame-container { width: 480px; margin-left: 140px; }
+            .hero h1 { font-size: 48px; }
+            h2 { font-size: 34px; }
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 20px; padding: 20px; text-align: center; }
+            .hero { height: auto; min-height: 500px; padding: 20px; flex-direction: column; justify-content: flex-start; }
+            .blueberry-composition {
+                position: absolute; top: 0; left: -10px;
+                width: 240px; height: 450px; z-index: 10;
+            }
+            .blueberry-composition .branch-top { width: 240px; top: -10px; left: -20px; }
+            .hero-frame-container { width: 95%; margin-left: 0; margin-top: 100px; padding: 30px 20px; }
+            .hero h1 { font-size: 38px; }
+            .split-section { flex-direction: column; text-align: center; gap: 30px; }
+            .text-block { text-align: center; }
+            .image-frame { width: 100%; max-width: 320px; height: 380px; }
+            .tastes-section { padding: 40px 20px 50px; }
+            .tastes-section h2 { margin-left: 0; text-align: center; }
+            .tastes-grid { gap: 25px; }
+            .tastes-subtitle { font-size: 26px; }
+            .events__title { margin-left: 10px; font-size: 34px; }
+            .events-container { padding: 28px 20px; }
+            .license-text { font-size: 32px; }
+            .license-cr { width: 150px; right: 0; bottom: -25px; }
+            footer { flex-direction: column; text-align: center; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <a href="glavnaja.html" class="logo-text">Noir & Crème</a>
+        <div class="nav-links">
+            <a href="glavnaja.html">Главная</a>
+            <a href="about.html">О нас</a>
+            <a href="contact.html">Контакты</a>
+            <a href="meny.html">Меню</a>
+            <a href="cart.html">Корзина</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="blueberry-composition">
+            <img class="branch-top" src="images/Снимок экрана 2026-11-21 144523.png" alt="">
+        </div>
+        <div class="hero-frame-container">
+            <div class="hero-frame-inner">
+                <h1>Французская<br>кофейня в центре<br>Оренбурга</h1>
+            </div>
+        </div>
+    </header>
+    <section class="mission">
+        <img src="images/floral-pattern.jpg" class="pattern-bg" alt="Фон">
+        <div class="content-wrapper mission-box">
+            <h2>Наша цель –</h2>
+            <p>создать место, где багет встречается с байтами, а душа отдыхает в стиле</p>
+        </div>
+    </section>
+    <section class="split-section">
+        <div class="image-frame">
+            <img src="images/blueberry-tart.png" alt="Тарт с черникой">
+        </div>
+        <div class="text-block">
+            <h2>У нас можно</h2>
+            <ul>
+                <li>— Найти идеальный кофе</li>
+                <li>— Получать удовольствие от работы</li>
+                <li>— Делать эстетичные фотографии</li>
+                <li>— Получать особые предложения</li>
+            </ul>
+        </div>
+    </section>
+    <section class="split-section" style="background: #fff;">
+        <div class="text-block">
+            <h2>Также:</h2>
+            <ul>
+                <li>— Сделать онлайн заказ прямо из дома</li>
+                <li>— Оплатить его не вставая с места</li>
+                <li>— Работать без забот, быстрый вайфай</li>
+                <li>— Розетки у каждого стола</li>
+            </ul>
+        </div>
+        <div class="image-frame">
+            <img src="images/croissant-plate.png" alt="Круассан на тарелке">
+        </div>
+    </section>
+    <section class="tastes-section">
+        <h2>Вкусы Франции</h2>
+        <div class="tastes-grid">
+            <div class="taste-card">
+                <img src="images/vilechka.jpg" alt="Выпечка">
+                <span>Выпечка</span>
+            </div>
+            <div class="taste-card">
+                <img src="images/coffee.jpg" alt="Кофе">
+                <span>Кофе</span>
+            </div>
+            <div class="taste-card">
+                <img src="images/seasonal.jpg" alt="Сезонное">
+                <span>Сезонные<br>предложения</span>
+            </div>
+        </div>
+        <p class="tastes-subtitle">Исследуйте наше меню и найдите свой вкус</p>
+    </section>
+    <section class="events">
+        <img src="images/floral-pattern.jpg" class="pattern-bg" alt="Фон">
+        <h2 class="events__title">Ивенты</h2>
+        <div class="events-container">
+            <div class="event-item">
+                <strong>"Утренний багет"</strong>
+                <span>Кафе Кирова 15</span>
+            </div>
+            <div class="event-item">
+                <strong>"Байтовый ланч"</strong>
+                <span>Советская 37</span>
+            </div>
+            <div class="event-item">
+                <strong>"Французские вечера"</strong>
+                <span>Набережная 3</span>
+            </div>
+        </div>
+    </section>
+    <section class="license-section">
+        <div class="license-band">
+            <img src="images/floral-pattern.jpg" class="pattern-bg" alt="Фон">
+            <div class="license-text">Оформите нашу лицензию</div>
+            <img src="images/croissant-license.png" class="license-cr" alt="Круассан">
+        </div>
+    </section>
+    <section class="contacts-section">
+        <div class="contact-card">
+            <h3>Ждем именно вас!</h3>
+            <div class="contact-info">
+                <p><strong>Улица Мира д.15</strong></p>
+                <br>
+                <p>ПН-ПТ 08:00–21:00</p>
+                <p>СБ-ВС 09:00–02:00</p>
+                <br>
+                <p>Тел: +7 (986) 985-78-51</p>
+            </div>
+            <div class="social-icons">
+                <a href="#"><img src="images/Telegram App.png" alt="Telegram"></a>
+                <a href="#"><img src="images/Instagram.png" alt="Insta"></a>
+                <a href="#"><img src="images/VK com.png" alt="VK"></a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div>
+            <strong>Адрес:</strong>
+            г.Оренбург, ул Мира 15
+        </div>
+        <div>
+            <strong>Почта:</strong>
+            baguette@mail.ru
+        </div>
+    </footer>
+</div>
+</body>
+</html>

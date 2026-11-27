@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noir &amp; Crème — Контакты</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Iosevka+Charon+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --script: 'Snell Roundhand', 'Great Vibes', 'Brush Script MT', cursive;
+      --mono: 'Iosevka Charon Mono', monospace;
+      --blue: #4a5b9c;
+      --blue-dark: #2b3a75;
+      --cream: #fbf9e4;
+      --ink: #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 10% 0%, #f3f5ff 0%, transparent 45%),
+        radial-gradient(circle at 90% 100%, #fff9e6 0%, transparent 50%),
+        #ffffff;
+      color: var(--ink);
+      font-family: var(--mono);
+      overflow-x: hidden;
+    }
+
+    /* ---------- Шапка ---------- */
+    .header {
+      display: flex;
+      align-items: baseline;
+      gap: 40px;
+      padding: 24px 48px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(43, 58, 117, .08);
+    }
+
+    .logo {
+      font-family: var(--script);
+      font-size: 42px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .25s ease;
+    }
+    .logo:hover { transform: rotate(-2deg) scale(1.03); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      font-family: var(--script);
+      font-size: 26px;
+    }
+    .nav a {
+      color: var(--blue);
+      text-decoration: none;
+      position: relative;
+      transition: color .2s, opacity .2s;
+      white-space: nowrap;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      background: var(--blue-dark);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+      border-radius: 2px;
+    }
+    .nav a:hover { opacity: .8; }
+    .nav a:hover::after { transform: scaleX(1); }
+    .nav a.nav__active { color: var(--blue-dark); }
+    .nav a.nav__active::after { transform: scaleX(1); }
+
+    /* ---------- Основная часть ---------- */
+    .main {
+      flex: 1;
+      padding: 24px 48px 64px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Карта + адрес */
+    .place {
+      display: flex;
+      align-items: stretch;
+      gap: 40px;
+      margin-bottom: 48px;
+      animation: fadeUp .7s ease both;
+    }
+    .place__map {
+      flex: 0 0 340px;
+      width: 340px;
+      height: 280px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(43, 58, 117, .18);
+      background: #eef1f6;
+      border: 1px solid rgba(43, 58, 117, .12);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .place__map:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(43, 58, 117, .25);
+    }
+    .place__map iframe,
+    .place__map img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+    .place__text {
+      font-size: 19px;
+      line-height: 1.6;
+      padding-top: 8px;
+    }
+    .place__text p { margin: 0 0 8px; }
+    .place__address {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 22px;
+      position: relative;
+      display: inline-block;
+    }
+    .place__address::after {
+      content: "";
+      display: block;
+      height: 6px;
+      margin-top: 4px;
+      background: linear-gradient(90deg, rgba(74, 91, 156, .25), transparent);
+      border-radius: 6px;
+    }
+
+    /* Контакты */
+    .contacts {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 52px 56px 56px;
+      background: var(--cream);
+      border: 2px solid var(--blue-dark);
+      border-radius: 60px 20px 60px 20px / 40px 60px 40px 60px;
+      box-shadow: 0 18px 40px rgba(43, 58, 117, .12);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .contacts.is-visible { opacity: 1; transform: translateY(0); }
+
+    .contacts__title {
+      margin: 0 0 36px;
+      font-family: var(--script);
+      font-size: 52px;
+      font-weight: 400;
+      text-align: center;
+      color: var(--blue);
+    }
+
+    .contacts__item {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(43, 58, 117, .2);
+    }
+    .contacts__item:last-child { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
+
+    .contacts__label {
+      display: block;
+      font-family: var(--script);
+      font-size: 30px;
+      margin-bottom: 6px;
+      color: var(--blue-dark);
+    }
+    .contacts__value {
+      display: inline-block;
+      font-size: 20px;
+      color: var(--ink);
+      text-decoration: none;
+      word-break: break-word;
+      transition: color .2s, transform .2s;
+    }
+    .contacts__value:hover {
+      color: var(--blue);
+      text-decoration: underline;
+      transform: translateX(3px);
+    }
+
+    /* Круассаны */
+    .croissant {
+      position: absolute;
+      width: 150px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .22));
+    }
+    .croissant--top {
+      top: -60px;
+      right: -40px;
+      transform: rotate(-12deg);
+      animation: float 6s ease-in-out infinite;
+    }
+    .croissant--bottom {
+      bottom: -40px;
+      left: -50px;
+      transform: rotate(18deg);
+      width: 120px;
+      animation: float 7s ease-in-out infinite reverse;
+    }
+
+    /* Подвал */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 64px;
+      background: #3b3b6e;
+      color: #fff;
+      font-size: 17px;
+    }
+    .footer__col { display: flex; flex-direction: column; gap: 4px; }
+    .footer__label {
+      font-family: var(--script);
+      font-size: 26px;
+      color: #a8c4e0;
+    }
+    .footer__value { color: #fff; text-decoration: none; }
+    .footer__value:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 15px;
+      opacity: 0;
+      transition: opacity .3s ease, transform .3s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(43, 58, 117, .35);
+    }
+    .toast--visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Анимации */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50%      { translate: 0 -8px; }
+    }
+
+    /* Адаптив */
+    @media (max-width: 900px) {
+      .header, .main { padding-left: 24px; padding-right: 24px; }
+      .header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+      .place {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .place__map {
+        width: 100%;
+        flex-basis: auto;
+        height: 260px;
+      }
+      .place__text { text-align: center; }
+      .contacts { padding: 40px 24px; border-radius: 40px 16px 40px 16px; }
+      .contacts__value { font-size: 17px; }
+      .croissant { width: 100px; }
+      .croissant--top { top: -40px; right: -10px; }
+      .croissant--bottom { bottom: -30px; left: -10px; width: 80px; }
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 20px 24px;
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="glavnaja.html">Noir &amp; Crème</a>
+    <nav class="nav">
+      <a href="glavnaja.html">Главная</a>
+      <a href="about.html">О нас</a>
+      <a href="contact.html" class="nav__active">Контакты</a>
+      <a href="meny.html">Меню</a>
+      <a href="cart.html">Корзина</a>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <section class="place">
+      <div class="place__map">
+        <!-- Яндекс.Карты: Оренбург, ул. Мира 15 -->
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?text=Оренбург%2C%20улица%20Мира%2C%2015&z=16"
+          title="Карта: Оренбург, ул. Мира 15"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="place__text">
+        <p>Мы находимся по адресу:</p>
+        <p class="place__address">г. Оренбург, ул. Мира 15</p>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <img class="croissant croissant--top" src="images/croissant.png" alt="">
+      <img class="croissant croissant--bottom" src="images/croissant.png" alt="">
+
+      <h1 class="contacts__title">Контакты</h1>
+
+      <div class="contacts__item">
+        <span class="contacts__label">Telegram</span>
+        <a class="contacts__value" href="https://t.me/noir_and_creme" target="_blank" rel="noopener">@noir_and_creme</a>
+      </div>
+
+      <div class="contacts__item">
+        <span class="contacts__label">Почта</span>
+        <a class="contacts__value" href="mailto:soboleva-2008na@mail.ru">soboleva-2008na@mail.ru</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__col">
+      <span class="footer__label">Адрес:</span>
+      <span class="footer__value">г. Оренбург, ул. Мира 15</span>
+    </div>
+    <div class="footer__col">
+      <span class="footer__label">Почта:</span>
+      <a class="footer__value" href="mailto:baguette@mail.ru">baguette@mail.ru</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* Плавное появление блока контактов */
+      var contacts = document.querySelector('.contacts');
+      if (contacts && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        observer.observe(contacts);
+      } else if (contacts) {
+        contacts.classList.add('is-visible');
+      }
+
+      /* Копирование e-mail по клику с подсказкой (без конфликта с mailto) */
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var email = link.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('Адрес скопирован: ' + email);
+            }).catch(function () {});
+          }
+        });
+      });
+
+      function showToast(text) {
+        var toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = text;
+        document.body.appendChild(toast);
+        requestAnimationFrame(function () { toast.classList.add('toast--visible'); });
+        setTimeout(function () {
+          toast.classList.remove('toast--visible');
+          toast.addEventListener('transitionend', function () { toast.remove(); });
+        }, 2200);
+      }
+    });
+  </script>
+</body>
+</html>
