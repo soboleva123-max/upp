@@ -36,7 +36,6 @@
             background: #fff;
         }
 
-        
         .top-header {
             display: flex;
             align-items: baseline;
@@ -71,7 +70,6 @@
 
         .nav-links a:hover { opacity: 0.65; }
 
-       
         .hero {
             position: relative;
             width: 100%;
@@ -79,7 +77,6 @@
             overflow: visible;
         }
 
-        
         .blueberry-composition {
             position: absolute;
             top: 0;
@@ -103,7 +100,6 @@
             transform: rotate(-3deg);
         }
 
-        
         .hero-frame {
             position: absolute;
             top: 50%;
@@ -139,9 +135,6 @@
             margin: 0;
         }
 
-        /* ============================================
-           СЕКЦИЯ «НАША КОФЕЙНЯ»
-           ============================================ */
         .about-section {
             padding: 10px 40px 60px;
         }
@@ -218,7 +211,6 @@
             height: 100%;
         }
 
-        
         footer {
             background: #3b3b6e;
             color: #fff;
@@ -236,7 +228,6 @@
             margin-right: 6px;
         }
 
-       
         @media (max-width: 900px) {
             .hero { height: 460px; }
             .blueberry-composition {
@@ -250,6 +241,7 @@
             .note-card { max-width: 260px; }
         }
 
+        /* ИСПРАВЛЕННЫЙ БЛОК ДЛЯ МОБИЛЬНЫХ */
         @media (max-width: 650px) {
             .top-header {
                 flex-direction: column;
@@ -260,21 +252,35 @@
             .nav-links { justify-content: center; gap: 16px; }
             .nav-links a { font-size: 22px; }
 
-            .hero { height: auto; min-height: 440px; padding-top: 10px; }
+            .hero { 
+                height: auto; 
+                min-height: 460px; 
+                padding-top: 10px; 
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            /* Ягоды уходят на задний план */
             .blueberry-composition {
                 position: absolute;
                 top: 0;
                 left: -10px;
                 width: 180px;
+                z-index: 1; /* Опустили вниз */
+                opacity: 0.8; /* Немного прозрачности */
             }
 
+            /* Рамка теперь сверху */
             .hero-frame {
                 position: relative;
-                top: auto; left: auto;
+                top: auto; 
+                left: auto;
                 transform: none;
-                margin: 90px auto 0;
+                margin: 100px auto 0; /* Сдвинули вниз от ягод */
                 width: 92%;
                 padding: 30px 20px;
+                z-index: 5; /* Подняли наверх */
             }
             .hero-frame h1 { font-size: 36px; }
 
@@ -300,42 +306,127 @@
                 padding: 24px 20px;
             }
         }
+                /* --- УНИВЕРСАЛЬНОЕ БУРГЕР-МЕНЮ --- */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: relative;
+            z-index: 100;
+        }
+
+        /* Стили для кнопки бургера */
+        .burger-menu {
+            display: none; /* По умолчанию скрыта на компьютере */
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .burger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #4a5b9c; /* Цвет полосок */
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Анимация крестика при открытии */
+        .burger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
+        @media (max-width: 768px) {
+            .main-nav {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .burger-menu {
+                display: flex; /* Показываем бургер на телефонах */
+            }
+
+            /* Скрываем меню по умолчанию и делаем его выпадающим */
+            .nav-links {
+                display: none; /* Скрыто */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+
+            /* Класс, который добавляется через JS для открытия */
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 24px;
+                padding: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
-
 <div class="container">
 
-    <div class="top-header">
+        <nav class="main-nav">
         <a href="glavnaja.html" class="logo-text">Noir & Crème</a>
-        <div class="nav-links">
+        
+        <!-- Кнопка бургер (видна только на мобильных) -->
+        <button class="burger-menu" id="burgerBtn" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Ссылки меню -->
+        <div class="nav-links" id="navLinks">
             <a href="glavnaja.html">Главная</a>
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
             <a href="meny.html">Меню</a>
             <a href="cart.html">Корзина</a>
         </div>
-    </div>
+    </nav>
+
 
     <header class="hero">
         <div class="blueberry-composition">
-            <img src="images/Снимок экрана 2026-11-21 144523.png" alt="Ветка голубики">
+            <img src="images/Снимок экрана 2026-12-02 175708.png" alt="Ветка голубики">
         </div>
-
         <div class="hero-frame">
             <h1>Французская<br>кофейня в центре<br>Оренбурга</h1>
         </div>
     </header>
-
     <section class="about-section">
         <h2 class="about-title">Наша кофейня</h2>
-
         <div class="cafe-photo-frame">
             <img src="images/6ab410e6feb1a095515fbb48e8b0d061.jpg" alt="Наша кофейня">
         </div>
-
         <div class="notes-row">
-
             <div class="note-card note-left">
                 <p>Мы верим, что кофе — это не просто напиток, а повод замедлиться, встретиться с друзьями или просто сделать паузу в течение дня. Поэтому в нашей кофейне всегда тепло, пахнет свежемолотым зерном и звучит приятная музыка. Заходите — мы будем рады видеть вас каждый день!</p>
                 <div class="note-ornament">
@@ -347,7 +438,6 @@
                     </svg>
                 </div>
             </div>
-
             <div class="note-card note-right">
                 <p>Кофейня открылась совсем недавно — в 2024 году и сразу стала местом притяжения жителей Оренбурга. Небольшое уютное пространство на улице Чкалова, 11, где каждый гость может найти свой напиток.</p>
                 <div class="note-ornament">
@@ -362,13 +452,24 @@
 
         </div>
     </section>
-
-    <footer>
-        <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
-        <div><strong>Почта:</strong> baguette@mail.ru</div>
-    </footer>
-
 </div>
+<footer>
+    <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
+    <div><strong>Почта:</strong> baguette@mail.ru</div>
+</footer>
+    <script>
+        // Логика работы бургер-меню
+        document.addEventListener('DOMContentLoaded', function() {
+            const burgerBtn = document.getElementById('burgerBtn');
+            const navLinks = document.getElementById('navLinks');
 
+            if (burgerBtn && navLinks) {
+                burgerBtn.addEventListener('click', function() {
+                    burgerBtn.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+        });
+    </script>
 </body>
 </html>

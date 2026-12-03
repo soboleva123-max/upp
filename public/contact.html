@@ -37,16 +37,15 @@
       overflow-x: hidden;
     }
 
-    
-    .header {
+    /* --- НАВИГАЦИЯ С БУРГЕРОМ --- */
+    .main-nav {
       display: flex;
-      align-items: baseline;
-      gap: 40px;
-      padding: 24px 48px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      position: relative;
+      z-index: 100;
       flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 20;
       background: rgba(255, 255, 255, .82);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(43, 58, 117, .08);
@@ -59,24 +58,52 @@
       text-decoration: none;
       white-space: nowrap;
       transition: transform .25s ease;
+      z-index: 101;
     }
     .logo:hover { transform: rotate(-2deg) scale(1.03); }
 
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 32px;
-      font-family: var(--script);
-      font-size: 26px;
+    .burger-menu {
+      display: none; /* Скрыт на ПК */
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 101;
     }
-    .nav a {
+
+    .burger-menu span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: var(--blue);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .burger-menu.active span:nth-child(2) { opacity: 0; }
+    .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--script);
       color: var(--blue);
       text-decoration: none;
+      font-size: 26px;
       position: relative;
       transition: color .2s, opacity .2s;
       white-space: nowrap;
     }
-    .nav a::after {
+
+    .nav-links a::after {
       content: "";
       position: absolute;
       left: 0; right: 0; bottom: -4px;
@@ -87,12 +114,12 @@
       transition: transform .25s ease;
       border-radius: 2px;
     }
-    .nav a:hover { opacity: .8; }
-    .nav a:hover::after { transform: scaleX(1); }
-    .nav a.nav__active { color: var(--blue-dark); }
-    .nav a.nav__active::after { transform: scaleX(1); }
+    .nav-links a:hover { opacity: .8; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--blue-dark); }
+    .nav-links a.active::after { transform: scaleX(1); }
 
-    /* ---------- Основная часть ---------- */
+    /* --- ОСТАЛЬНЫЕ СТИЛИ --- */
     .main {
       flex: 1;
       padding: 24px 48px 64px;
@@ -101,7 +128,6 @@
       margin: 0 auto;
     }
 
-    
     .place {
       display: flex;
       align-items: stretch;
@@ -154,7 +180,6 @@
       border-radius: 6px;
     }
 
-    
     .contacts {
       position: relative;
       max-width: 640px;
@@ -207,7 +232,6 @@
       transform: translateX(3px);
     }
 
-    
     .croissant {
       position: absolute;
       width: 150px;
@@ -229,7 +253,6 @@
       animation: float 7s ease-in-out infinite reverse;
     }
 
-    
     .footer {
       display: flex;
       justify-content: space-between;
@@ -248,7 +271,6 @@
     .footer__value { color: #fff; text-decoration: none; }
     .footer__value:hover { text-decoration: underline; }
 
-    
     .toast {
       position: fixed;
       bottom: 24px;
@@ -266,7 +288,6 @@
     }
     .toast--visible { opacity: 1; transform: translate(-50%, 0); }
 
-    
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -276,15 +297,37 @@
       50%      { translate: 0 -8px; }
     }
 
-    
+    /* --- АДАПТИВ И БУРГЕР --- */
     @media (max-width: 900px) {
-      .header, .main { padding-left: 24px; padding-right: 24px; }
-      .header {
+      .main-nav, .main { padding-left: 24px; padding-right: 24px; }
+      
+      .main-nav { padding-top: 15px; padding-bottom: 15px; }
+      
+      .burger-menu { display: flex; }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
         flex-direction: column;
         align-items: center;
-        text-align: center;
-        gap: 16px;
+        padding: 20px 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        z-index: 99;
       }
+      
+      .nav-links.active { display: flex; }
+      
+      .nav-links a {
+        font-size: 24px;
+        padding: 12px 0;
+        width: 100%;
+        text-align: center;
+      }
+
       .place {
         flex-direction: column;
         align-items: center;
@@ -296,11 +339,13 @@
         height: 260px;
       }
       .place__text { text-align: center; }
+      
       .contacts { padding: 40px 24px; border-radius: 40px 16px 40px 16px; }
       .contacts__value { font-size: 17px; }
       .croissant { width: 100px; }
       .croissant--top { top: -40px; right: -10px; }
       .croissant--bottom { bottom: -30px; left: -10px; width: 80px; }
+      
       .footer {
         flex-direction: column;
         text-align: center;
@@ -317,22 +362,29 @@
 </head>
 <body>
 
-  <header class="header">
-    <a class="logo" href="glavnaja.html">Noir &amp; Crème</a>
-    <nav class="nav">
+  <!-- Обновленная шапка с бургером -->
+  <nav class="main-nav">
+    <a href="glavnaja.html" class="logo">Noir &amp; Crème</a>
+    
+    <button class="burger-menu" id="burgerBtn" aria-label="Меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
       <a href="glavnaja.html">Главная</a>
       <a href="about.html">О нас</a>
-      <a href="contact.html" class="nav__active">Контакты</a>
+      <a href="contact.html" class="active">Контакты</a>
       <a href="meny.html">Меню</a>
       <a href="cart.html">Корзина</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <main class="main">
 
     <section class="place">
       <div class="place__map">
-       
         <iframe
           src="https://yandex.ru/map-widget/v1/?text=Оренбург%2C%20улица%20Мира%2C%2015&z=16"
           title="Карта: Оренбург, ул. Мира 15"
@@ -377,7 +429,18 @@
   </footer>
 
   <script>
+    // Логика бургер-меню
     document.addEventListener('DOMContentLoaded', function () {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      if (burgerBtn && navLinks) {
+        burgerBtn.addEventListener('click', function() {
+          burgerBtn.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+      }
+
       /* Плавное появление блока контактов */
       var contacts = document.querySelector('.contacts');
       if (contacts && 'IntersectionObserver' in window) {
@@ -394,7 +457,7 @@
         contacts.classList.add('is-visible');
       }
 
-      
+      /* Копирование почты */
       document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
         link.addEventListener('click', function () {
           var email = link.textContent.trim();

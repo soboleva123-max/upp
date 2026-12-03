@@ -11,12 +11,19 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --script-font: 'Snell Roundhand', 'Snell Roundhand Script', 'Great Vibes', 'Brush Script MT', cursive;
+            --blue: #4a5b9c;
+        }
+        html, body {
+            height: 100%;
+            min-height: 100vh;
         }
         body {
             font-family: 'Iosevka Charon Mono', monospace;
             color: #333;
             background-color: #fff;
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
         }
         .container {
             width: 100%;
@@ -24,14 +31,22 @@
             margin: 0 auto;
             position: relative;
             background: #fff;
-        }
-        nav {
+            flex: 1;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+        }
+
+        /* --- НАВИГАЦИЯ С БУРГЕРОМ --- */
+        .main-nav {
+            display: flex;
             align-items: center;
-            padding: 25px 40px;
+            justify-content: space-between;
+            padding: 22px 40px;
+            position: relative;
+            z-index: 100;
             flex-wrap: wrap;
         }
+
         .logo-text {
             font-family: var(--script-font);
             font-size: 44px;
@@ -39,17 +54,48 @@
             text-decoration: none;
             letter-spacing: 1px;
             line-height: 1;
+            z-index: 101;
         }
+
+        .burger-menu {
+            display: none; /* Скрыт на ПК */
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .burger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--blue);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
         .nav-links { display: flex; gap: 30px; }
+        
         .nav-links a {
             font-family: var(--script-font);
-            color: #4a5b9c;
+            color: var(--blue);
             text-decoration: none;
             font-size: 28px;
             transition: opacity 0.3s;
             line-height: 1;
+            white-space: nowrap;
         }
         .nav-links a:hover { opacity: 0.7; }
+
+        /* --- ОСТАЛЬНЫЕ СТИЛИ --- */
         .hero {
             position: relative;
             width: 100%;
@@ -201,6 +247,24 @@
             text-align: center;
             margin-top: 35px;
         }
+
+        .mission,
+        .events,
+        .license-section {
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .mission .pattern-bg,
+        .events .pattern-bg,
+        .license-band .pattern-bg {
+            width: 100vw;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
         .events {
             position: relative;
             padding: 50px 20px 60px;
@@ -291,12 +355,22 @@
             transition: transform 0.2s;
         }
         .social-icons img:hover { transform: scale(1.1); }
+        
         footer {
-            background: #3b3b6e; color: #fff; padding: 40px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 20px; font-size: 16px;
+            background: #3b3b6e;
+            color: #fff;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 16px;
+            width: 100%;
+            margin-top: auto;
         }
         footer div strong { color: #a8c4e0; display: block; margin-bottom: 5px; font-size: 18px; }
+
         @media (max-width: 1024px) {
             .hero { height: 560px; }
             .blueberry-composition { width: 340px; }
@@ -305,36 +379,104 @@
             .hero h1 { font-size: 48px; }
             h2 { font-size: 34px; }
         }
+
+        /* --- АДАПТИВ И БУРГЕР --- */
         @media (max-width: 768px) {
-            nav { flex-direction: column; gap: 20px; padding: 20px; text-align: center; }
-            .hero { height: auto; min-height: 500px; padding: 20px; flex-direction: column; justify-content: flex-start; }
-            .blueberry-composition {
-                position: absolute; top: 0; left: -10px;
-                width: 240px; height: 450px; z-index: 10;
+            .main-nav {
+                padding: 15px 20px;
             }
-            .blueberry-composition .branch-top { width: 240px; top: -10px; left: -20px; }
-            .hero-frame-container { width: 95%; margin-left: 0; margin-top: 100px; padding: 30px 20px; }
-            .hero h1 { font-size: 38px; }
+            
+            .burger-menu { display: flex; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+            
+            .nav-links.active { display: flex; }
+            
+            .nav-links a {
+                font-size: 24px;
+                padding: 12px 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero { 
+                height: auto; 
+                min-height: 520px; 
+                padding: 20px; 
+                flex-direction: column; 
+                justify-content: flex-start; 
+                align-items: center;
+            }
+            
+            .blueberry-composition {
+                position: absolute; 
+                top: 0; 
+                left: -10px;
+                width: 200px; 
+                height: 400px; 
+                z-index: 1;
+                opacity: 0.8; 
+            }
+            .blueberry-composition .branch-top { 
+                width: 200px; 
+                top: -10px; 
+                left: -20px; 
+            }
+            
+            .hero-frame-container { 
+                width: 95%; 
+                margin-left: 0; 
+                margin-top: 100px; 
+                padding: 30px 20px; 
+                z-index: 5;
+                position: relative;
+            }
+            .hero h1 { font-size: 36px; }
+            
             .split-section { flex-direction: column; text-align: center; gap: 30px; }
             .text-block { text-align: center; }
             .image-frame { width: 100%; max-width: 320px; height: 380px; }
+            
             .tastes-section { padding: 40px 20px 50px; }
             .tastes-section h2 { margin-left: 0; text-align: center; }
             .tastes-grid { gap: 25px; }
             .tastes-subtitle { font-size: 26px; }
+            
             .events__title { margin-left: 10px; font-size: 34px; }
             .events-container { padding: 28px 20px; }
+            
             .license-text { font-size: 32px; }
             .license-cr { width: 150px; right: 0; bottom: -25px; }
+            
             footer { flex-direction: column; text-align: center; padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <nav>
+    <!-- Новая навигация с бургером -->
+    <nav class="main-nav">
         <a href="glavnaja.html" class="logo-text">Noir & Crème</a>
-        <div class="nav-links">
+        
+        <button class="burger-menu" id="burgerBtn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
             <a href="glavnaja.html">Главная</a>
             <a href="about.html">О нас</a>
             <a href="contact.html">Контакты</a>
@@ -342,9 +484,10 @@
             <a href="cart.html">Корзина</a>
         </div>
     </nav>
+
     <header class="hero">
         <div class="blueberry-composition">
-            <img class="branch-top" src="images/Снимок экрана 2026-11-21 144523.png" alt="">
+            <img class="branch-top" src="images/Снимок экрана 2026-12-02 175708.png" alt="">
         </div>
         <div class="hero-frame-container">
             <div class="hero-frame-inner">
@@ -448,16 +591,31 @@
             </div>
         </div>
     </section>
-    <footer>
-        <div>
-            <strong>Адрес:</strong>
-            г.Оренбург, ул Мира 15
-        </div>
-        <div>
-            <strong>Почта:</strong>
-            baguette@mail.ru
-        </div>
-    </footer>
 </div>
+<footer>
+    <div>
+        <strong>Адрес:</strong>
+        г.Оренбург, ул Мира 15
+    </div>
+    <div>
+        <strong>Почта:</strong>
+        baguette@mail.ru
+    </div>
+</footer>
+
+<!-- Скрипт для работы бургер-меню -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (burgerBtn && navLinks) {
+            burgerBtn.addEventListener('click', function() {
+                burgerBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+</script>
 </body>
 </html>

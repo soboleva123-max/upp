@@ -26,6 +26,9 @@
             color: #333;
             background-color: #fff;
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         .container {
@@ -33,30 +36,73 @@
             max-width: 1200px;
             margin: 0 auto;
             background: #fff;
+            flex: 1;
         }
 
-        /* ========== НАВИГАЦИЯ ========== */
-        nav {
+        /* --- НАВИГАЦИЯ С БУРГЕРОМ --- */
+        .main-nav {
             display: flex;
-            align-items: baseline;
-            gap: 30px;
-            padding: 24px 40px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 40px;
+            position: relative;
+            z-index: 100;
             flex-wrap: wrap;
         }
 
-        nav a {
+        .logo-text {
+            font-family: var(--script);
+            font-size: 42px;
+            color: #1a1a1a;
+            text-decoration: none;
+            white-space: nowrap;
+            z-index: 101;
+        }
+
+        .burger-menu {
+            display: none; /* Скрыт на ПК */
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .burger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--blue);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
             font-family: var(--script);
             color: var(--blue);
             text-decoration: none;
             font-size: 26px;
-            transition: opacity 0.2s;
+            transition: opacity 0.3s;
             white-space: nowrap;
         }
 
-        nav a:hover { opacity: 0.65; }
-        nav a.active { text-decoration: underline; opacity: 1; }
+        .nav-links a:hover { opacity: 0.65; }
+        .nav-links a.active { text-decoration: underline; opacity: 1; }
 
-        /* ========== ЗАГОЛОВОК ========== */
+        /* --- ОСТАЛЬНЫЕ СТИЛИ --- */
         .page-title { padding: 20px 40px 40px; }
         .page-title h2 {
             font-family: var(--script);
@@ -65,7 +111,6 @@
             font-weight: normal;
         }
 
-        /* ========== КОРЗИНА ========== */
         .cart-layout {
             display: flex;
             gap: 40px;
@@ -143,7 +188,6 @@
         }
         .remove-btn:hover { color: #ff4444; }
 
-        /* Блок оформления */
         .cart-summary {
             width: 100%; max-width: 380px;
             background: #d4a574; color: #fff;
@@ -173,7 +217,6 @@
 
         .checkout-btn:hover { background: #1e1e4a; }
 
-        /* Пустая корзина */
         .empty-cart { text-align: center; padding: 60px 20px; display: none; }
         .empty-cart p { font-family: var(--script); font-size: 34px; color: var(--blue); margin-bottom: 20px; }
         .empty-cart a {
@@ -186,18 +229,23 @@
         .pattern-divider { width: 100%; height: 90px; overflow: hidden; margin: 40px 0; }
         .pattern-divider img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        /* ========== ФУТЕР ========== */
         footer {
-            background: #3b3b6e; color: #fff; padding: 28px 40px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 20px; font-size: 16px; margin-top: 40px;
+            background: #3b3b6e;
+            color: #fff;
+            padding: 28px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 16px;
+            width: 100%;
         }
+
         footer strong { font-family: var(--script); color: #a8c4e0; font-size: 26px; margin-right: 8px; }
         footer div { font-family: var(--mono); }
 
-        /* ============================================
-           МОДАЛЬНОЕ ОКНО (РЕГИСТРАЦИЯ / ВХОД)
-           ============================================ */
+        /* Модальное окно */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -308,14 +356,44 @@
         .submit-btn:hover { background: var(--blue-dark); }
         .submit-btn:active { transform: scale(0.98); }
 
+        /* --- АДАПТИВ И БУРГЕР --- */
         @media (max-width: 900px) {
             .cart-layout { flex-direction: column; }
             .cart-summary { max-width: 100%; }
         }
 
+        @media (max-width: 768px) {
+            .main-nav { padding: 15px 20px; }
+            
+            .burger-menu { display: flex; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 24px;
+                padding: 12px 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
         @media (max-width: 600px) {
-            nav { justify-content: center; gap: 15px; padding: 20px; }
-            nav a { font-size: 22px; }
             .page-title { padding: 15px 20px 25px; }
             .page-title h2 { font-size: 38px; }
             .cart-layout { padding: 0 20px 20px; }
@@ -331,12 +409,23 @@
 
 <div class="container">
 
-    <nav>
-        <a href="glavnaja.html">Главная</a>
-        <a href="about.html">О нас</a>
-        <a href="contact.html">Контакты</a>
-        <a href="meny.html">Меню</a>
-        <a href="cart.html" class="active">Корзина</a>
+    <!-- Навигация с бургером -->
+    <nav class="main-nav">
+        <a href="glavnaja.html" class="logo-text">Noir & Crème</a>
+        
+        <button class="burger-menu" id="burgerBtn" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="glavnaja.html">Главная</a>
+            <a href="about.html">О нас</a>
+            <a href="contact.html">Контакты</a>
+            <a href="meny.html">Меню</a>
+            <a href="cart.html" class="active">Корзина</a>
+        </div>
     </nav>
 
     <div class="page-title">
@@ -373,16 +462,14 @@
         <img src="images/floral-pattern.jpg" alt="Узор">
     </div>
 
-    <footer>
-        <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
-        <div><strong>Почта:</strong> baguette@mail.ru</div>
-    </footer>
-
 </div>
 
-<!-- ============================================
-     МОДАЛЬНОЕ ОКНО (СКРЫТО ПО УМОЛЧАНИЮ)
-     ============================================ -->
+<footer>
+    <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
+    <div><strong>Почта:</strong> baguette@mail.ru</div>
+</footer>
+
+<!-- Модальное окно -->
 <div class="modal-overlay" id="authModal">
     <div class="auth-card">
         <button class="close-modal" id="closeModal">&times;</button>
@@ -392,7 +479,6 @@
             <button class="auth-tab" data-target="loginForm">Вход</button>
         </div>
 
-        <!-- Форма регистрации -->
         <form id="registerForm" class="auth-form active">
             <div class="form-group">
                 <label for="reg-name">Ваше имя</label>
@@ -409,7 +495,6 @@
             <button type="submit" class="submit-btn">Создать аккаунт</button>
         </form>
 
-        <!-- Форма входа -->
         <form id="loginForm" class="auth-form">
             <div class="form-group">
                 <label for="log-email">Почта</label>
@@ -425,6 +510,19 @@
 </div>
 
 <script>
+    // --- СКРИПТ БУРГЕР-МЕНЮ ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (burgerBtn && navLinks) {
+            burgerBtn.addEventListener('click', function() {
+                burgerBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+        }
+    });
+
     // --- ЛОГИКА КОРЗИНЫ ---
     let cartData = JSON.parse(localStorage.getItem('cart')) || [
         { id: 1, name: 'Капучино', price: 300, qty: 2, image: 'images/capuchino.jpg' },
@@ -508,30 +606,26 @@
 
     renderCart();
 
-    // --- ЛОГИКА МОДАЛЬНОГО ОКНА ---
+    // --- МОДАЛЬНОЕ ОКНО ---
     const modal = document.getElementById('authModal');
     const checkoutBtn = document.getElementById('checkoutBtn');
     const closeModalBtn = document.getElementById('closeModal');
     const tabs = document.querySelectorAll('.auth-tab');
     const forms = document.querySelectorAll('.auth-form');
 
-    // Открытие окна
     checkoutBtn.addEventListener('click', () => {
-        if (cartData.length === 0) return; // Если корзина пуста, ничего не делаем
+        if (cartData.length === 0) return; 
         modal.classList.add('active');
     });
 
-    // Закрытие по крестику
     closeModalBtn.addEventListener('click', () => {
         modal.classList.remove('active');
     });
 
-    // Закрытие по клику на фон
     modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('active');
     });
 
-    // Переключение вкладок (Регистрация / Вход)
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             tabs.forEach(t => t.classList.remove('active'));
@@ -542,16 +636,14 @@
         });
     });
 
-    // Функция "успешного заказа"
     function completeOrder(message) {
         alert(message);
         modal.classList.remove('active');
-        cartData = []; // Очищаем корзину
+        cartData = []; 
         localStorage.removeItem('cart');
         renderCart();
     }
 
-    // --- ОТПРАВКА ФОРМЫ РЕГИСТРАЦИИ (в SQLite) ---
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
         const name = document.getElementById('reg-name').value;
@@ -581,7 +673,6 @@
         });
     });
 
-    // --- ОТПРАВКА ФОРМЫ ВХОДА (в SQLite) ---
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         e.preventDefault();
         const email = document.getElementById('log-email').value;

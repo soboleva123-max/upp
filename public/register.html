@@ -112,7 +112,6 @@
             border-radius: 12px;
             pointer-events: none;
         }
-
         .auth-card h2 {
             font-family: var(--script);
             color: var(--blue-dark);
@@ -129,7 +128,6 @@
             position: relative;
             z-index: 3;
         }
-
         .form-group label {
             display: block;
             font-family: var(--script);
@@ -138,7 +136,6 @@
             margin-bottom: 5px;
             padding-left: 10px;
         }
-
         .form-group input {
             width: 100%;
             padding: 12px 15px;
@@ -151,12 +148,10 @@
             outline: none;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
-
         .form-group input:focus {
             border-color: var(--blue);
             box-shadow: 0 0 0 3px rgba(74, 91, 156, 0.15);
         }
-
         .submit-btn {
             width: 100%;
             background: var(--blue);
@@ -172,10 +167,8 @@
             position: relative;
             z-index: 3;
         }
-
         .submit-btn:hover { background: var(--blue-dark); }
         .submit-btn:active { transform: scale(0.98); }
-
         .auth-switch {
             text-align: center;
             margin-top: 25px;
@@ -183,15 +176,12 @@
             position: relative;
             z-index: 3;
         }
-
         .auth-switch a {
             color: var(--blue);
             text-decoration: underline;
             font-weight: 700;
         }
-
         .auth-switch a:hover { color: var(--blue-dark); }
-
         footer {
             background: #3b3b6e;
             color: #fff;
@@ -203,19 +193,16 @@
             gap: 20px;
             font-size: 16px;
         }
-
         footer strong {
             font-family: var(--script);
             color: #a8c4e0;
             font-size: 26px;
             margin-right: 8px;
         }
-
         @media (max-width: 900px) {
             .blueberry-decor { width: 250px; left: -20px; opacity: 0.5; }
             nav { justify-content: center; padding: 20px; }
         }
-
         @media (max-width: 600px) {
             nav a { font-size: 22px; gap: 15px; }
             .auth-card { padding: 40px 25px 30px; }
@@ -226,9 +213,7 @@
     </style>
 </head>
 <body>
-
 <div class="container">
-
     <nav>
         <a href="glavnaja.html">Главная</a>
         <a href="about.html">О нас</a>
@@ -236,7 +221,6 @@
         <a href="meny.html">Меню</a>
         <a href="cart.html">Корзина</a>
     </nav>
-
     <div class="auth-wrapper">
         <div class="blueberry-decor">
             <img src="images/Снимок экрана 2026-11-21 144523.png" alt="Голубика">
@@ -264,28 +248,21 @@
             </div>
         </div>
     </div>
-
     <footer>
         <div><strong>Адрес:</strong> г.Оренбург, ул Мира 15</div>
         <div><strong>Почта:</strong> baguette@mail.ru</div>
     </footer>
-
 </div>
-
 <script>
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault(); 
-
         const name = document.getElementById('name').value;
         const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-
-        
+        const password = document.getElementById('password').value; 
         const submitBtn = document.querySelector('.submit-btn');
         const originalText = submitBtn.textContent;
         submitBtn.textContent = 'Отправка...';
         submitBtn.disabled = true;
-
         fetch('/api/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -295,7 +272,6 @@
         .then(data => {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
-
             if (data.success) {
                 alert('Регистрация успешна!');
                 window.location.href = 'login.html';
@@ -311,6 +287,5 @@
         });
     });
 </script>
-
 </body>
 </html>
